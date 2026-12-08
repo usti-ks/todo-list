@@ -82,7 +82,7 @@ function updateDate() {
 
 function renderTheme() {
   document.documentElement.dataset.theme = theme;
-  themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
+  themeButton.querySelector('span').textContent = theme === 'dark' ? 'Светлая тема' : 'Тёмная тема';
 }
 
 function createRow(task) {
@@ -227,6 +227,35 @@ function hideUndo() {
   if (undoHadFocus) newTaskInput.focus({ preventScroll: true });
 }
 
+function animateRemoval(ids) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const rows = [...list.children].filter(row => ids.has(row.dataset.id));
+  const frames = rows.map(row => ({ row, bounds: row.getBoundingClientRect() }));
+
+  for (const { row, bounds } of frames) {
+    if (bounds.bottom < 0 || bounds.top > window.innerHeight) continue;
+
+    const ghost = document.createElement('div');
+    ghost.className = `${row.className} task-removal`;
+    ghost.append(...row.cloneNode(true).children);
+    ghost.inert = true;
+    ghost.setAttribute('aria-hidden', 'true');
+    Object.assign(ghost.style, {
+      top: `${bounds.top}px`,
+      left: `${bounds.left}px`,
+      width: `${bounds.width}px`,
+      height: `${bounds.height}px`,
+    });
+    document.body.append(ghost);
+    const animation = ghost.animate(
+      [{ opacity: 1, transform: 'translateX(0)' }, { opacity: 0, transform: 'translateX(12px)' }],
+      { duration: 180, easing: 'ease-out' },
+    );
+    animation.finished.then(() => ghost.remove(), () => ghost.remove());
+  }
+}
+
 function removeWithUndo(ids, message, focusTarget) {
   const { remaining, removed } = todoLogic.removeTasks(tasks, ids);
   if (!removed.length) return;
@@ -236,6 +265,7 @@ function removeWithUndo(ids, message, focusTarget) {
   toastMessage.textContent = message;
   toast.hidden = false;
   announce(`${message}. Можно отменить`);
+  animateRemoval(ids);
   updateTasks(remaining);
   if (focusTarget?.isConnected) focusTarget.focus({ preventScroll: true });
   undoTimer = window.setTimeout(hideUndo, 4000);

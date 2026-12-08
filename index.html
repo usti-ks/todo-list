@@ -6,7 +6,7 @@
   <meta name="description" content="Личный список задач с поиском, приоритетами и сохранением в браузере.">
   <meta name="color-scheme" content="light dark">
   <title>Список задач · Мои дела</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='13' fill='%231f513f'/%3E%3Cpath d='m10 20 7 7 13-14' fill='none' stroke='%23f4faf5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='13' fill='%23252321'/%3E%3Cpath d='m10 20 7 7 13-14' fill='none' stroke='%23fff8f1' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='31' cy='10' r='3' fill='%23ffac55'/%3E%3C/svg%3E">
   <script>
     try {
       const saved = JSON.parse(localStorage.getItem('moi-dela:v1'));
@@ -20,11 +20,14 @@
         : 'light';
     }
   </script>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <script src="todoLogic.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
+  <div class="scene" aria-hidden="true">
+    <img src="glass-studio.jpg" width="1536" height="1024" alt="" fetchpriority="high">
+  </div>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 11h16m-11 4h1m4 0h1"/></symbol>
@@ -45,7 +48,7 @@
         <span class="brand-mark"><svg class="icon"><use href="#i-check"/></svg></span>
         <span>Мои дела</span>
       </div>
-      <button class="theme-button" id="theme-button" type="button" aria-pressed="false">
+      <button class="theme-button" id="theme-button" type="button">
         <svg class="icon theme-moon" aria-hidden="true"><use href="#i-moon"/></svg>
         <svg class="icon theme-sun" aria-hidden="true"><use href="#i-sun"/></svg>
         <span>Тёмная тема</span>
@@ -115,8 +118,10 @@
           <button type="button" class="text-button" id="clear-completed">Очистить выполненные</button>
         </div>
       </section>
-      <p class="storage-note" id="storage-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span id="storage-text">Задачи хранятся в этом браузере</span></p>
-      <noscript><p class="storage-note">Для работы списка включите JavaScript в браузере.</p></noscript>
+      <footer class="privacy">
+        <p class="storage-note" id="storage-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span id="storage-text">Задачи хранятся в этом браузере</span></p>
+        <noscript><p class="storage-note">Для работы списка включите JavaScript в браузере.</p></noscript>
+      </footer>
     </main>
   </div>
 
