@@ -1,33 +1,27 @@
 <!doctype html>
-<html lang="ru" data-theme="light">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Личный список задач с поиском, приоритетами и сохранением в браузере.">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
   <title>Список задач · Мои дела</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='13' fill='%23252321'/%3E%3Cpath d='m10 20 7 7 13-14' fill='none' stroke='%23fff8f1' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='31' cy='10' r='3' fill='%23ffac55'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='1' y='1' width='38' height='38' rx='13' fill='%23354b60' stroke='%237394ac'/%3E%3Cpath d='m10 20 7 7 13-14' fill='none' stroke='%23f0f5f7' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <script>
     try {
       const saved = JSON.parse(localStorage.getItem('moi-dela:v1'));
-      const systemTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.dataset.theme = ['light', 'dark'].includes(saved?.theme)
-        ? saved.theme
-        : systemTheme;
+      if (['light', 'dark'].includes(saved?.theme)) {
+        document.documentElement.dataset.theme = saved.theme;
+      }
     } catch {
-      document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light';
+      // The HTML default also works when storage is unavailable.
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
   <script src="todoLogic.js" defer></script>
   <script src="app.js?v=2" defer></script>
 </head>
 <body>
-  <div class="scene" aria-hidden="true">
-    <img src="glass-studio.jpg" width="1536" height="1024" alt="" fetchpriority="high">
-  </div>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 11h16m-11 4h1m4 0h1"/></symbol>
@@ -51,7 +45,7 @@
       <button class="theme-button" id="theme-button" type="button">
         <svg class="icon theme-moon" aria-hidden="true"><use href="#i-moon"/></svg>
         <svg class="icon theme-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-        <span>Тёмная тема</span>
+        <span>Светлая тема</span>
       </button>
     </header>
 
@@ -101,13 +95,6 @@
 
         <ul class="task-list" id="task-list" aria-label="Задачи"></ul>
         <div class="empty-state" id="empty-state" hidden>
-          <div class="empty-art" aria-hidden="true">
-            <span class="paper paper-back"></span>
-            <span class="paper paper-front">
-              <span><svg class="icon"><use href="#i-check"/></svg></span><i></i>
-              <b></b><i></i>
-            </span>
-          </div>
           <h2 id="empty-title"></h2>
           <p id="empty-description"></p>
           <button type="button" id="empty-action" class="text-button" hidden></button>

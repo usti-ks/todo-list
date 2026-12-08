@@ -31,13 +31,4 @@ node --test tests/todoLogic.test.js
 
 ## AI-инструменты
 
-В разработке использовался **OpenAI Codex**. С его помощью спроектирован интерфейс, написаны код и автотесты и проверены основные сценарии в браузере. Стеклянная скульптура для фона создана в **OpenAI ImageGen**.
-
-<details>
-<summary>Промпт для фонового изображения</summary>
-
-```text
-Use case: product-mockup. Make a brand new image, only a background for a Russian minimalist task planner website. High-end photorealistic editorial CGI of thick transparent handblown clear glass and creamy matte sculptural ceramic on a cool porcelain-gray studio set. Landscape wide 3:2, full bleed. On the right half: a very large, tilted clear glass torus with a deep concave edge and big bright white reflections, clearly legible silhouetted against the setting, slightly cropped at the right edge, perched among a small brushed silver orb near the lower right and off-white ceramic surfaces. One molten apricot-orange solid sphere is seen partially through thick glass and blooms into a subtle fiery caustic at the lower right. The right edge should remain visually interesting from top to bottom. Far lower left only: a soft broad arc reflection from a blurred glass surface, no discrete object needed. Left-mid and upper-left 49% remain quiet and almost empty, like cool misty white studio air #F7F8FA, intended to hold dark legible UI. Expensive optical refraction, soft daylight from upper left, restrained champagne-gray shadows; realistic studio photography, large simple geometry, smooth tonal transitions. Palette: neutral porcelain gray-white, warm sand, silver, one decisive amber-orange accent. Match the user's visual reference's tactile quality, translucent material and warm glow, while creating a distinct composition. Background artwork only, no typography, logos, plants, food, layout grids, fake UI, screenshot or watermark.
-```
-
-</details>
+В разработке использовался **OpenAI Codex**. С его помощью спроектирован интерфейс, написаны код и автотесты и проверены основные сценарии в браузере.
